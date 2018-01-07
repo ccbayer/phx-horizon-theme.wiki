@@ -1,44 +1,27 @@
-Hi Jim,
-
-here's what i have. there is a LOT of info here.
-
-CODE REPO
-
-I've moved the theme code to this repo, which is public:
-
-https://github.com/ccbayer/phx-horizon-theme
-
-I think it'd be best to transfer this to a phoenix or zimmer design github account instead of being on mine.
-
-The repo only includes the theme code. it does not include databases, content / media, or plugins. 
+# CODE REPO
 
 There are two branches:
 
-DEV - all new code and changes should be cut from, and merged into this branch.
-MASTER - when ready to deploy to the server, merge dev > master and deploy master to the server (more on that below, or they can read the readme on the github repo).
+`DEV` - Default branch; all new code and changes should be cut from, and merged into this branch.
+`MASTER` - when ready to deploy to the server, merge dev > master and deploy master to the server (more on that below, or they can read the readme on the github repo).
 
 there's no staging branch because there's no staging server or environment.
 
-ENVIRONMENT
-
-Admin Panel:
-Server - https://platform.cloudways.com/server
-Applications - https://platform.cloudways.com/apps
-User: tactics@zimmer-design.com
-PW
+# PROD ENVIRONMENT
 
 Site IP: 159.89.134.248
 Site Temp URL: http://woocommerce-137787-398980.cloudwaysapps.com/
 
-SFTP / SSH CREDS:
-Address: 159.89.134.248
-User: master_zkbpjtktxs
-PW: jcb7dQHU
+## Admin Panel
 
-Local Environment
+Server - https://platform.cloudways.com/server
+Applications - https://platform.cloudways.com/apps
+
+
+# LOCAL ENVIRONMENT
 Since it's only been me so far, i just set up a local server. Originally I had set this site up on a local Trellis-Bedrock-Sage stack but moved away from that since it would not work with the host we wanted to use (trellis requires root access to the server). 
 
-An easy way to set up a local server is by using https://local.getflywheel.com <= works for mac / windows, is a self-contained virtual machine and takes like 5 mins to set up. easier than MAMP. Recommended.
+An easy way to set up a local server is by using [Local by Flywheel](https://local.getflywheel.com) <= works for mac / windows, is a self-contained virtual machine and takes like 5 mins to set up. easier than MAMP. Recommended.
 
 Once you set up your wordpress environment locally, you should see a generic wordpress theme page. Next, you'll want to pull down all of the content, media, and plugins from prod into your local environment.
 
@@ -47,20 +30,15 @@ To compile the front-end, make sure you have node, npm, bower, and gulp installe
 Start with the plugins because we will be using one of them to sync environments:
 
 * FTP into the prod server using the SFTP creds above
-* Navigate to the following path: applications/aqqtkahyua/public_html/wp-content/plugins/
+* Navigate to the following path: `applications/aqqtkahyua/public_html/wp-content/plugins/`
 * Copy everything inside to your local plugins directory.
 * Log In to wordpress locally, and activate all plugins
-* you'll need a license key for WP Migrate DB Pro, which is the plugin i use to sync the databases. Note that this is my personal key, so please don't share: 
-302f3051-3e94-4e64-b95f-b998aff5dffe
-
-Ideally the client will buy a license of their own (Jim?)
-
-* you may also need a license for Advanced Custom Fields Pro depending on the work you're doing, you can also use my key for now: 
-b3JkZXJfaWQ9Njk4OTd8dHlwZT1kZXZlbG9wZXJ8ZGF0ZT0yMDE1LTExLTMwIDAzOjMzOjQz
+* you'll need a license key for WP Migrate DB Pro, which is the plugin i use to sync the databases. 
+* you may also need a license for Advanced Custom Fields Pro depending on the work you're doing
 
 Once your plugins are active, open a new browser tab and visit:
 
-http://woocommerce-137787-398980.cloudwaysapps.com/wp-admin/tools.php?page=wp-migrate-db-pro#settings
+`http://woocommerce-137787-398980.cloudwaysapps.com/wp-admin/tools.php?page=wp-migrate-db-pro#settings`
 
 copy the connection info "secret key" to your clipboard:
 
@@ -130,16 +108,6 @@ This will prompt you to log in with the `master_zkbpjtktxs` user.
 A git hook will run the front-end build and copy the built theme to the correct live directory.
 
 note that the root dir is: `/home/master/applications/aqqtkahyua/public_html/`
-
-
-
-
-
-
-WORDPRESS CREDS 
-URL http://woocommerce-137787-398980.cloudwaysapps.com/wp-admin
-User wchiou@phoenixclosures.com
-PW pay86FMhEA
 
 
 
