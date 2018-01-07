@@ -2,7 +2,7 @@
 
 There are two branches:
 
-`DEV` - Default branch; all new code and changes should be cut from, and merged into this branch.
+`DEV` - Default branch; all new code and changes should be cut from, and merged into this branch.  
 `MASTER` - when ready to deploy to the server, merge dev > master and deploy master to the server (more on that below, or they can read the readme on the github repo).
 
 there's no staging branch because there's no staging server or environment.
